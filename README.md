@@ -37,3 +37,25 @@ OS name: "mac os x", version: "15.6", arch: "aarch64", family: "mac"
 - Бүтэн гаралт: [results/pit-start.txt](results/pit-start.txt)
 
 JaCoCo-д Line Coverage 100% боловч PIT 63 мутантаас 17-г л устгасан (27%). Өөрөөр хэлбэл бүх мөрийг ажиллуулсан ч олон өөрчлөгдсөн хувилбарыг одоогийн тестүүд илрүүлэхгүй өнгөрүүлжээ. Мөн 41 салааны 3 нь шалгагдаагүй тул line coverage дангаараа тестүүдийн чанарыг бүрэн илэрхийлэхгүй.
+
+## Хэсэг A: Амьд мутантуудыг ангилах
+
+PIT тайланд 63 мутантаас 17 нь `KILLED`, 46 нь `SURVIVED` болсон. Доорх хүснэгтэд амьд үлдсэн 46 мутантыг source line-аар нэгтгэж, нэг мөрөнд давтагдсан төрлийг тоогоор тэмдэглэв.
+
+| Мөр | Мутаци (PIT-ийн тайлбар) | Ангилал | Арга хэмжээ |
+|---:|---|---|---|
+| 20 | `changed conditional boundary` ×2 | Тест дутуу | 0 ба 100 онооны хүчинтэй заагийг яг утгаар нь шалгана. |
+| 23 | `replaced return value with ""` ×1; `changed conditional boundary` ×1; `removed conditional - replaced comparison check with true` ×1; `removed conditional - replaced comparison check with false` ×1 | Тест дутуу | 90.0 дээр A, 89.99 дээр B гэж шалгана. |
+| 24 | `replaced return value with ""` ×1; `changed conditional boundary` ×1; `removed conditional - replaced comparison check with true` ×1; `removed conditional - replaced comparison check with false` ×1 | Тест дутуу | 80.0 дээр B, 79.99 дээр C гэж шалгана. |
+| 25 | `replaced return value with ""` ×1; `changed conditional boundary` ×1; `removed conditional - replaced comparison check with true` ×1; `removed conditional - replaced comparison check with false` ×1 | Тест дутуу | 70.0 дээр C, 69.99 дээр D гэж шалгана. |
+| 26 | `replaced return value with ""` ×1; `changed conditional boundary` ×1; `removed conditional - replaced comparison check with true` ×1; `removed conditional - replaced comparison check with false` ×1 | Тест дутуу | 60.0 дээр D, 59.99 дээр F гэж шалгана. |
+| 27 | `replaced return value with ""` ×1 | Тест дутуу | F үнэлгээний гаралтыг яг шалгана. |
+| 36 | `Changed switch default to be first case` ×1 | Тест дутуу | F үнэлгээний GPA-г яг 0 гэж assert хийнэ. |
+| 38 | `Replaced double addition with subtraction` ×1 | Тест дутуу | B үнэлгээтэй онооны GPA-г яг утгаар нь шалгана. |
+| 40 | `Replaced double addition with subtraction` ×1 | Тест дутуу | D үнэлгээтэй онооны GPA-г яг утгаар нь шалгана. |
+| 44 | `replaced double return with 0.0d` ×1 | Тест дутуу | Холимог дүнгийн GPA-г яг утгаар нь assert хийнэ. |
+| 48 | `changed conditional boundary` ×2; `removed conditional - replaced comparison check with true` ×1 | Тест дутуу | GPA-ийн 0 ба 4 зааг, сөрөг GPA, сөрөг кредитийг шалгана. |
+| 51 | `removed conditional - replaced equality check with false` ×1; `removed conditional - replaced equality check with true` ×1 | Тест дутуу | Сахилгын зөрчилтэй үед тэтгэлэг яг 0 гэдгийг assert хийнэ. |
+| 52 | `replaced int return with 0` ×1; `changed conditional boundary` ×2; `removed conditional - replaced comparison check with true` ×2; `removed conditional - replaced comparison check with false` ×2 | Тест дутуу | GPA 3.8, кредит 15-ын зааг болон тус бүрийн доод утгыг шалгаж, 100/70 зэрэглэлийг яг assert хийнэ. |
+| 53 | `replaced int return with 0` ×1; `changed conditional boundary` ×2; `removed conditional - replaced comparison check with true` ×2; `removed conditional - replaced comparison check with false` ×2 | Тест дутуу | GPA 3.4, кредит 12-ын зааг болон тус бүрийн доод утгыг шалгаж, 70/50 зэрэглэлийг яг assert хийнэ. |
+| 54 | `replaced int return with 0` ×1; `changed conditional boundary` ×1; `removed conditional - replaced comparison check with true` ×1; `removed conditional - replaced comparison check with false` ×1 | Тест дутуу | GPA 3.0 ба түүнээс бага утгын үр дүнг яг assert хийнэ. |
