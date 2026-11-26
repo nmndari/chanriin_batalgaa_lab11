@@ -59,3 +59,16 @@ PIT тайланд 63 мутантаас 17 нь `KILLED`, 46 нь `SURVIVED` б
 | 52 | `replaced int return with 0` ×1; `changed conditional boundary` ×2; `removed conditional - replaced comparison check with true` ×2; `removed conditional - replaced comparison check with false` ×2 | Тест дутуу | GPA 3.8, кредит 15-ын зааг болон тус бүрийн доод утгыг шалгаж, 100/70 зэрэглэлийг яг assert хийнэ. |
 | 53 | `replaced int return with 0` ×1; `changed conditional boundary` ×2; `removed conditional - replaced comparison check with true` ×2; `removed conditional - replaced comparison check with false` ×2 | Тест дутуу | GPA 3.4, кредит 12-ын зааг болон тус бүрийн доод утгыг шалгаж, 70/50 зэрэглэлийг яг assert хийнэ. |
 | 54 | `replaced int return with 0` ×1; `changed conditional boundary` ×1; `removed conditional - replaced comparison check with true` ×1; `removed conditional - replaced comparison check with false` ×1 | Тест дутуу | GPA 3.0 ба түүнээс бага утгын үр дүнг яг assert хийнэ. |
+
+**Тест дутуу:** эдгээр мутаци хүчинтэй оролтын гаралт эсвэл заагийн шийдвэрийг өөрчилдөг тул яг утгын assertion болон заагийн тест дутуу байна. **Equivalent:** equivalent гэж ангилсан мутант алга; дээрх мутант бүр тохирох оролт дээр гаралтыг өөрчилнө.
+
+## Хэсэг B: Тестүүдээ хүчтэй болгох
+
+### B1 — Assertion-уудыг хүчтэй болгох
+
+`assertNotNull` болон мужийн `assertTrue` шалгалтуудыг letter grade, GPA, тэтгэлгийн яг хүлээгдсэн үр дүнг шалгадаг `assertEquals` болгосон. Заагийн шинэ оролтуудыг энэ шатанд нэмээгүй.
+
+- Үр дүн: `>> Generated 63 mutations Killed 45 (71%)`
+- Бүтэн гаралт: [results/pit-B1.txt](results/pit-B1.txt)
+
+Анхны хэмжилтийн 17 мутантын оронд B1-д 45 мутант устсан. Яг утгын assertion-ууд буцаах утга болон тооцооны өөрчлөлтийг илрүүлж эхэлсэн ч заагийн мутантуудад B2-ийн тестүүд шаардлагатай хэвээр байна.
