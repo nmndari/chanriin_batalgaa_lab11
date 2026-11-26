@@ -81,3 +81,13 @@ Letter grade-ийн босгууд, scholarship-ийн босго ба хүчи�
 - Бүтэн гаралт: [results/pit-B2.txt](results/pit-B2.txt)
 
 B1-ийн 45/63 (71%)-аас B2-ийн 63/63 (100%) болсон. Эдгээр зааг болон бүх grade-ийн тестүүд өмнө нь амьд үлдсэн мутантуудыг бүгдийг илрүүлсэн.
+
+## Хэсэг C: Гараар нэг мутант — PIT-гүйгээр
+
+### Зан төлөв өөрчилдөг мутант
+
+`scholarship()` дахь `gpa >= 3.8` нөхцөлийг түр `gpa > 3.8` болгож, `mvn test` ажиллуулаад дараа нь `git restore src/main`-аар буцаасан. `ScholarshipCalculatorTest.scholarship_returnsExpectedAmountAtBoundaries` тест `ScholarshipCalculatorTest.java:97` мөрөнд унаж, `expected: <100> but was: <70>` гэж гарсан. Бүтэн гаралт: [results/mvn-test-manual-mutant.txt](results/mvn-test-manual-mutant.txt).
+
+### Equivalent мутант
+
+Equivalent жишээ болгон нөхцөлд `&& true` нэмэв: `if (gpa >= 3.8 && credits >= 15 && true) return 100;`. `&& true` нь логик үр дүнг өөрчилдөггүй учраас ямар ч оролтод тестүүд ижил үр дүн харах бөгөөд equivalent жишээний ажиллуулсан гаралт [results/mvn-test-equivalent.txt](results/mvn-test-equivalent.txt)-д байна.
